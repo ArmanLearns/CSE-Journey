@@ -28,3 +28,18 @@ Returning after the loop gives `(340, 21)`. Returning inside the loop would stop
 The single-food function accepts zero. Each entry in `calculate_total` must have a positive quantity and a known food. Either violation raises `ValueError` so the caller never receives a partial total.
 
 For n entries, the loop takes O(n) expected time and O(1) extra space.
+
+## Save and reload entries
+
+Run `python3 python/nutrition/meals.py` from the repository root. Enter a food and a positive whole number on each line, then enter `done` to exit. For example, try these entries with an empty file.
+
+```text
+egg 2
+rice 1
+egg 1
+done
+```
+
+Run the program again to see the same total of 340 kcal and 21 g protein. [The program](meals.py) appends each valid entry immediately to a local `meals.txt` beside the script. Git ignores that file. Rename it while the program is closed to start fresh.
+
+The loader treats a missing file as empty, ignores blank lines and skips invalid entries while keeping the valid ones. [File tests](test_meals.py) use temporary directories so they leave local entries alone.
